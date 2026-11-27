@@ -1,0 +1,22 @@
+{
+  "name": "hotel-project-macenza",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -n \"backend,frontend\" -c \"blue,green\" \"npm --prefix hotel-back run dev\" \"npm --prefix hotel-front run dev\"",
+    "dev:front": "npm --prefix hotel-front run dev",
+    "dev:back": "npm --prefix hotel-back run dev",
+    "dev:web": "npm --prefix Hotel-website run dev",
+    "build": "npm --prefix hotel-front run build",
+    "build:all": "npm --prefix hotel-back run build && npm --prefix hotel-front run build",
+    "start": "npm --prefix hotel-back start",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
