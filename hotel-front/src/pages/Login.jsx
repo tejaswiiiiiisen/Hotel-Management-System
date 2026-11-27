@@ -211,7 +211,7 @@ export default function Login() {
           {/* VISIT HOTEL WEBSITE OPTION */}
           <div style={{ marginBottom: "14px" }}>
             <a
-              href={typeof window !== "undefined" ? `${window.location.protocol}//${window.location.hostname}:5174` : "http://localhost:5174"}
+              href="./website/"
               target="_blank"
               rel="noopener noreferrer"
               style={{
