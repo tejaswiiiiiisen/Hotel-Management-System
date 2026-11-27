@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { login, getUserRole, clearCurrentOrg } from "../auth.js";
 import { ROLES } from "../rbac.js";
 import { logAction } from "../audit.js";
-import { FaLock, FaEnvelope, FaUserShield, FaEye, FaEyeSlash, FaArrowLeft } from "react-icons/fa";
+import { FaLock, FaEnvelope, FaUserShield, FaEye, FaEyeSlash } from "react-icons/fa";
 import hotelResortImg from "../assets/hotel_resort_view.jpg";
 import hotelGuestsImg from "../assets/hotel_guests_view.jpg";
 
@@ -55,15 +55,6 @@ export default function Login() {
 
   return (
     <div className="traveling-auth-wrapper">
-      {/* Floating Back to Website Button */}
-      <button 
-        className="back-to-website-btn-v3" 
-        onClick={() => navigate("/")}
-        title="Back to Main Website"
-      >
-        <FaArrowLeft style={{ marginRight: "8px" }} /> Back to Website
-      </button>
-
       <div className="traveling-login-card">
         {/* LEFT VISUAL HERO SECTION */}
         <div className="traveling-hero-side">
