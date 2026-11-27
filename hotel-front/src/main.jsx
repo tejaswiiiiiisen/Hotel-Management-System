@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+import { HashRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./index.css";
 import { getCurrentOrg, getCurrentOrgId, getCurrentOrgStatus } from "./auth.js";
@@ -106,9 +106,9 @@ class RootErrorBoundary extends Component {
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <RootErrorBoundary>
-      <BrowserRouter>
+      <HashRouter>
         <App />
-      </BrowserRouter>
+      </HashRouter>
     </RootErrorBoundary>
   </React.StrictMode>
 );

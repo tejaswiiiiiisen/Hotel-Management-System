@@ -1,0 +1,4 @@
+{
+  "buildCommand": "npm --prefix hotel-front run build && node -e \"const fs=require('fs'); fs.cpSync('hotel-front/dist', 'dist', {recursive:true});\"",
+  "outputDirectory": "dist"
+}
