@@ -63,6 +63,354 @@ const SORTS = [
 
 const ALL_PROPERTIES_OPTION = { orgId: "", name: "All Branches", code: "ALL" };
 
+const DEFAULT_BRANCHES = [
+  { orgId: "", name: "All Branches", code: "ALL" },
+  { orgId: "AS435", name: "Ashirwad Luxury Resort", code: "AS435", location: "Udaipur, Rajasthan" },
+  { orgId: "JP01", name: "Jaipur Palace Heritage", code: "JP01", location: "Jaipur, Rajasthan" },
+  { orgId: "AJ01", name: "Ajmer Oasis Retreat", code: "AJ01", location: "Ajmer, Rajasthan" },
+  { orgId: "CH560", name: "Cheery Boutique", code: "CH560", location: "Goa Beachside" },
+  { orgId: "MA330", name: "Matcha Valley Zen", code: "MA330", location: "Munnar, Kerala" },
+];
+
+const DEFAULT_BROWSER_ROOMS = [
+  {
+    id: 101,
+    name: "Lakeside Luxury Suite",
+    slug: "lakeside-suite",
+    type: "Suite",
+    roomNumber: "101",
+    floor: "3rd Floor",
+    roomView: "Panoramic Lake View",
+    orgId: "AS435",
+    orgName: "Ashirwad Luxury Resort",
+    pricePerNight: 3890,
+    price: 3890,
+    capacity: 2,
+    rating: 4.9,
+    reviewsCount: 18,
+    isPopular: true,
+    available: true,
+    status: "Available",
+    beds: "1 Super King Bed",
+    sizeSqm: 52,
+    images: [
+      "/images/rooms/room-2.avif",
+      "/images/rooms/room-1.avif",
+      "/images/rooms/room-3.avif",
+      "/images/rooms/room-4.avif",
+    ],
+    amenities: ["Free Wi-Fi", "Lakeview Balcony", "Jacuzzi", "Smart TV", "Breakfast Included", "Air Conditioning"],
+    description: "Panoramic lake views with a private balcony, king bed, and marble Jacuzzi bathroom.",
+  },
+  {
+    id: 102,
+    name: "Garden Deluxe Room",
+    slug: "garden-room",
+    type: "Deluxe",
+    roomNumber: "102",
+    floor: "Ground Floor",
+    roomView: "Botanical Garden View",
+    orgId: "AS435",
+    orgName: "Ashirwad Luxury Resort",
+    pricePerNight: 2490,
+    price: 2490,
+    capacity: 2,
+    rating: 4.8,
+    reviewsCount: 14,
+    isPopular: true,
+    available: true,
+    status: "Available",
+    beds: "1 King Bed",
+    sizeSqm: 38,
+    images: [
+      "/images/rooms/room-3.avif",
+      "/images/rooms/room-4.avif",
+      "/images/rooms/room-1.avif",
+    ],
+    amenities: ["Free Wi-Fi", "Garden Terrace", "Rain Shower", "Smart TV", "Breakfast Included", "Air Conditioning"],
+    description: "Peaceful ground-floor retreat with lush garden terrace access and plush king bedding.",
+  },
+  {
+    id: 103,
+    name: "Panorama Executive Suite",
+    slug: "panorama-suite",
+    type: "Suite",
+    roomNumber: "103",
+    floor: "5th Floor",
+    roomView: "360° Mountain Skyline View",
+    orgId: "JP01",
+    orgName: "Jaipur Palace Heritage",
+    pricePerNight: 4590,
+    price: 4590,
+    capacity: 3,
+    rating: 5.0,
+    reviewsCount: 24,
+    isPopular: true,
+    available: true,
+    status: "Available",
+    beds: "1 King Bed + Sofa Bed",
+    sizeSqm: 65,
+    images: [
+      "/images/rooms/room-4.avif",
+      "/images/rooms/room-5.avif",
+      "/images/rooms/room-6.avif",
+    ],
+    amenities: ["Free Wi-Fi", "Mountain View", "Living Lounge", "Executive Workstation", "Jacuzzi", "Breakfast Included"],
+    description: "Corner suite offering 270-degree mountain vistas, separate lounge, and premium amenities.",
+  },
+  {
+    id: 104,
+    name: "Royal Presidential Villa",
+    slug: "royal-presidential-villa",
+    type: "Presidential Suite",
+    roomNumber: "301",
+    floor: "Top Floor",
+    roomView: "Private Valley View",
+    orgId: "AS435",
+    orgName: "Ashirwad Luxury Resort",
+    pricePerNight: 7500,
+    price: 7500,
+    capacity: 4,
+    rating: 4.95,
+    reviewsCount: 31,
+    isPopular: true,
+    available: true,
+    status: "Available",
+    beds: "2 Royal King Beds",
+    sizeSqm: 85,
+    images: [
+      "/images/rooms/5.webp",
+      "/images/rooms/room-2.avif",
+      "/images/rooms/room-1.avif",
+    ],
+    amenities: ["Private Pool", "Butler Service", "Free Wi-Fi", "Jacuzzi", "Balcony", "Breakfast Included"],
+    description: "Ultimate luxury residence with private infinity pool, dedicated butler, and sweeping panoramas.",
+  },
+  {
+    id: 105,
+    name: "Super Deluxe Ocean View",
+    slug: "super-deluxe-ocean-view",
+    type: "Super Deluxe",
+    roomNumber: "205",
+    floor: "2nd Floor",
+    roomView: "Ocean Horizon View",
+    orgId: "CH560",
+    orgName: "Cheery Boutique",
+    pricePerNight: 3400,
+    price: 3400,
+    capacity: 2,
+    rating: 4.85,
+    reviewsCount: 19,
+    isPopular: false,
+    available: true,
+    status: "Available",
+    beds: "1 King Bed",
+    sizeSqm: 42,
+    images: [
+      "/images/rooms/room-5.avif",
+      "/images/rooms/room-3.avif",
+      "/images/rooms/room-2.avif",
+    ],
+    amenities: ["Free Wi-Fi", "Ocean Balcony", "Air Conditioning", "Coffee Maker", "Breakfast Included"],
+    description: "Bright seaside room with private ocean-facing terrace and luxury soaking bath.",
+  },
+  {
+    id: 106,
+    name: "Standard Cozy City Retreat",
+    slug: "standard-cozy-city-retreat",
+    type: "Standard",
+    roomNumber: "105",
+    floor: "1st Floor",
+    roomView: "Courtyard View",
+    orgId: "AJ01",
+    orgName: "Ajmer Oasis Retreat",
+    pricePerNight: 1990,
+    price: 1990,
+    capacity: 2,
+    rating: 4.65,
+    reviewsCount: 16,
+    isPopular: false,
+    available: true,
+    status: "Available",
+    beds: "1 Queen Bed",
+    sizeSqm: 28,
+    images: [
+      "/images/rooms/room-1.avif",
+      "/images/rooms/room-3.avif",
+    ],
+    amenities: ["Free Wi-Fi", "Air Conditioning", "HD TV", "Daily Housekeeping", "Private Bath"],
+    description: "Smart and comfortable standard room equipped with all essentials for business or quick trips.",
+  },
+  {
+    id: 107,
+    name: "Matcha Zen Garden Villa",
+    slug: "matcha-zen-garden-villa",
+    type: "Suite",
+    roomNumber: "501",
+    floor: "Ground Floor",
+    roomView: "Tea Plantation View",
+    orgId: "MA330",
+    orgName: "Matcha Valley Zen",
+    pricePerNight: 5100,
+    price: 5100,
+    capacity: 3,
+    rating: 4.9,
+    reviewsCount: 22,
+    isPopular: true,
+    available: true,
+    status: "Available",
+    beds: "1 King Bed + Tatami Daybed",
+    sizeSqm: 68,
+    images: [
+      "/images/rooms/room-6.avif",
+      "/images/rooms/room-4.avif",
+      "/images/rooms/room-2.avif",
+    ],
+    amenities: ["Tea Ceremony Pavilion", "Private Zen Courtyard", "Free Wi-Fi", "Soaking Onsen Tub", "Breakfast Included"],
+    description: "Serene wellness villa with aromatic cedar woodwork, private open-air bath, and tea ceremony setup.",
+  },
+  {
+    id: 108,
+    name: "Heritage Royal Deluxe",
+    slug: "heritage-royal-deluxe",
+    type: "Deluxe",
+    roomNumber: "208",
+    floor: "2nd Floor",
+    roomView: "Heritage Palace Courtyard",
+    orgId: "JP01",
+    orgName: "Jaipur Palace Heritage",
+    pricePerNight: 2950,
+    price: 2950,
+    capacity: 2,
+    rating: 4.78,
+    reviewsCount: 15,
+    isPopular: false,
+    available: true,
+    status: "Available",
+    beds: "1 Four-Poster King Bed",
+    sizeSqm: 36,
+    images: [
+      "/images/rooms/room-2.avif",
+      "/images/rooms/room-5.avif",
+    ],
+    amenities: ["Free Wi-Fi", "Handcrafted Decor", "Air Conditioning", "Rain Shower", "Breakfast Included"],
+    description: "Traditional Rajasthani artistry blended with modern luxury, overlooking marble arches.",
+  },
+];
+
+function getLocalOrFallbackRooms(params: {
+  selectedOrg?: string;
+  searchQuery?: string;
+  selectedCategory?: string;
+  types?: Set<string>;
+  amenities?: Set<string>;
+  totalGuests?: number;
+  minPrice?: string;
+  maxPrice?: string;
+  showAvailableOnly?: boolean;
+  sort?: string;
+}) {
+  let sourceRooms: any[] = [];
+  try {
+    const raw = localStorage.getItem("hotel_rooms_data") || localStorage.getItem("hotel_rooms");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        sourceRooms = parsed.map((r: any, idx: number) => ({
+          ...r,
+          id: r.id || idx + 1,
+          slug: r.slug || `room-${r.number || r.roomNumber || r.id || idx + 1}`,
+          name: r.name || r.title || `Room ${r.number || r.roomNumber || idx + 1}`,
+          pricePerNight: Number(r.pricePerNight || r.price || 2500),
+          price: Number(r.pricePerNight || r.price || 2500),
+          capacity: Number(r.capacity || r.guests || 2),
+          rating: Number(r.rating || 4.8),
+          reviewsCount: Number(r.reviewsCount || 10 + (idx % 15)),
+          available: r.status ? r.status.toLowerCase() === "available" : r.available !== false,
+          images: Array.isArray(r.images) && r.images.length > 0 ? r.images : r.image ? [r.image] : [`/images/rooms/room-${(idx % 6) + 1}.avif`],
+          amenities: Array.isArray(r.amenities) ? r.amenities : ["Free Wi-Fi", "Air Conditioning", "Smart TV"],
+        }));
+      }
+    }
+  } catch (e) {
+    // ignore
+  }
+
+  if (!sourceRooms.length) {
+    sourceRooms = [...DEFAULT_BROWSER_ROOMS];
+  }
+
+  // Filter by branch/orgId
+  if (params.selectedOrg && params.selectedOrg !== "ALL") {
+    const targetOrg = params.selectedOrg.toUpperCase();
+    const matched = sourceRooms.filter((r) => {
+      const rOrg = String(r.orgId || r.org_id || "").toUpperCase();
+      return rOrg === targetOrg || !rOrg;
+    });
+    if (matched.length > 0) {
+      sourceRooms = matched;
+    }
+  }
+
+  // Filter by category
+  if (params.selectedCategory && params.selectedCategory !== "ALL") {
+    sourceRooms = sourceRooms.filter((r) =>
+      String(r.type || "").toLowerCase().includes(params.selectedCategory!.toLowerCase())
+    );
+  }
+
+  // Filter by types set
+  if (params.types && params.types.size > 0) {
+    sourceRooms = sourceRooms.filter((r) => params.types!.has(r.type));
+  }
+
+  // Filter by search query
+  if (params.searchQuery && params.searchQuery.trim()) {
+    const q = params.searchQuery.toLowerCase().trim();
+    sourceRooms = sourceRooms.filter(
+      (r) =>
+        r.name?.toLowerCase().includes(q) ||
+        r.type?.toLowerCase().includes(q) ||
+        r.description?.toLowerCase().includes(q) ||
+        r.roomView?.toLowerCase().includes(q) ||
+        String(r.roomNumber || "").includes(q)
+    );
+  }
+
+  // Filter by guests
+  if (params.totalGuests && params.totalGuests > 1) {
+    sourceRooms = sourceRooms.filter((r) => (r.capacity || 2) >= params.totalGuests!);
+  }
+
+  // Filter by price
+  if (params.minPrice) {
+    const min = Number(params.minPrice);
+    if (!isNaN(min)) sourceRooms = sourceRooms.filter((r) => r.pricePerNight >= min);
+  }
+  if (params.maxPrice) {
+    const max = Number(params.maxPrice);
+    if (!isNaN(max)) sourceRooms = sourceRooms.filter((r) => r.pricePerNight <= max);
+  }
+
+  // Filter by availability
+  if (params.showAvailableOnly) {
+    sourceRooms = sourceRooms.filter((r) => r.available);
+  }
+
+  // Sort
+  if (params.sort === "price_asc") {
+    sourceRooms.sort((a, b) => a.pricePerNight - b.pricePerNight);
+  } else if (params.sort === "price_desc") {
+    sourceRooms.sort((a, b) => b.pricePerNight - a.pricePerNight);
+  } else if (params.sort === "rating") {
+    sourceRooms.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+  } else {
+    sourceRooms.sort((a, b) => (b.available ? 1 : 0) - (a.available ? 1 : 0));
+  }
+
+  return sourceRooms;
+}
+
 export default function RoomsBrowser() {
   const { currentBranch } = useBranch();
   const [selectedOrg, setSelectedOrg] = useState(() => {
@@ -134,9 +482,13 @@ export default function RoomsBrowser() {
             }
           });
           setOrgList(Array.from(map.values()));
+        } else if (active) {
+          setOrgList(DEFAULT_BRANCHES);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setOrgList(DEFAULT_BRANCHES);
+      });
     return () => {
       active = false;
     };
@@ -168,8 +520,10 @@ export default function RoomsBrowser() {
     if (maxPrice) p.set("maxPrice", maxPrice);
     if (sort !== "newest") p.set("sort", sort);
 
-    const newUrl = window.location.pathname + (p.toString() ? "?" + p.toString() : "");
-    window.history.replaceState({}, "", newUrl);
+    if (!window.location.hash) {
+      const newUrl = window.location.pathname + (p.toString() ? "?" + p.toString() : "");
+      window.history.replaceState({}, "", newUrl);
+    }
 
     return p.toString();
   }, [selectedOrg, searchQuery, selectedCategory, types, amenities, totalGuests, minPrice, maxPrice, sort]);
@@ -220,13 +574,38 @@ export default function RoomsBrowser() {
 
             setRooms(mapped);
           } else {
-            setRooms([]);
+            const fallback = getLocalOrFallbackRooms({
+              selectedOrg,
+              searchQuery,
+              selectedCategory,
+              types,
+              amenities,
+              totalGuests,
+              minPrice,
+              maxPrice,
+              showAvailableOnly,
+              sort,
+            });
+            setRooms(fallback);
           }
+          setError(null);
         })
         .catch(() => {
           if (!active) return;
-          setRooms([]);
-          setError("Failed to load rooms. Please refresh.");
+          const fallback = getLocalOrFallbackRooms({
+            selectedOrg,
+            searchQuery,
+            selectedCategory,
+            types,
+            amenities,
+            totalGuests,
+            minPrice,
+            maxPrice,
+            showAvailableOnly,
+            sort,
+          });
+          setRooms(fallback);
+          setError(null);
         })
         .finally(() => active && setLoading(false));
     }, 250);
@@ -263,6 +642,7 @@ export default function RoomsBrowser() {
     setMinPrice("");
     setMaxPrice("");
     setSort("newest");
+    setError(null);
   }
 
   return (
